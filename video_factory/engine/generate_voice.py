@@ -1,4 +1,4 @@
-"""Generic Stage 3: Generate per-scene documentary narration audio."""
+"""Generic Stage 3: Generate per-scene documentary narration matched to content & mood."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import Any
 
 import requests
 
@@ -27,10 +28,92 @@ from common import (
     validate_audio_file,
 )
 
+# Content-adaptive voice presets mapped by documentary style or project mood
+VOICE_PROFILES: dict[str, dict[str, str]] = {
+    "warm_storyteller": {
+        "edge_voice": "en-US-AndrewMultilingualNeural",
+        "rate": "+0%",
+        "pitch": "-4Hz",
+        "openai_voice": "onyx",
+    },
+    "dramatic_suspense": {
+        "edge_voice": "en-US-ChristopherNeural",
+        "rate": "-2%",
+        "pitch": "-6Hz",
+        "openai_voice": "onyx",
+    },
+    "british_documentary": {
+        "edge_voice": "en-GB-RyanNeural",
+        "rate": "-2%",
+        "pitch": "-4Hz",
+        "openai_voice": "fable",
+    },
+    "inspiring_epic": {
+        "edge_voice": "en-US-GuyNeural",
+        "rate": "+2%",
+        "pitch": "-2Hz",
+        "openai_voice": "echo",
+    },
+    "mystery_investigative": {
+        "edge_voice": "en-US-SteffanNeural",
+        "rate": "-2%",
+        "pitch": "-5Hz",
+        "openai_voice": "ash",
+    },
+    "calm_female": {
+        "edge_voice": "en-US-AvaMultilingualNeural",
+        "rate": "+0%",
+        "pitch": "-2Hz",
+        "openai_voice": "nova",
+    },
+    "british_female": {
+        "edge_voice": "en-GB-SoniaNeural",
+        "rate": "+0%",
+        "pitch": "-2Hz",
+        "openai_voice": "shimmer",
+    },
+}
 
-DEFAULT_NARRATOR_VOICE = "en-US-AndrewMultilingualNeural"
-DEFAULT_NARRATOR_RATE = "+0%"
-DEFAULT_NARRATOR_PITCH = "-5Hz"
+MOOD_TO_VOICE_STYLE: dict[str, str] = {
+    "emotional_orchestral": "warm_storyteller",
+    "dramatic": "dramatic_suspense",
+    "somber": "british_documentary",
+    "inspiring": "inspiring_epic",
+    "mystery": "mystery_investigative",
+}
+
+
+def resolve_voice_profile(config: dict[str, Any], scene: dict[str, Any] | None = None) -> dict[str, str]:
+    """Select voice settings dynamically based on scene override, project.voice, mood, and env."""
+    proj = config.get("project", {})
+    mood = proj.get("mood", "emotional_orchestral")
+    proj_voice = proj.get("voice") if isinstance(proj.get("voice"), dict) else {}
+    scene_voice = scene.get("voice") if (scene and isinstance(scene.get("voice"), dict)) else {}
+
+    style_name = (
+        scene_voice.get("style")
+        or proj_voice.get("style")
+        or MOOD_TO_VOICE_STYLE.get(mood, "warm_storyteller")
+    )
+    base = dict(VOICE_PROFILES.get(style_name, VOICE_PROFILES["warm_storyteller"]))
+
+    for key in ("edge_voice", "rate", "pitch", "openai_voice"):
+        if proj_voice.get(key):
+            base[key] = str(proj_voice[key])
+        if scene_voice.get(key):
+            base[key] = str(scene_voice[key])
+
+    if os.getenv("EDGE_TTS_VOICE"):
+        base["edge_voice"] = os.environ["EDGE_TTS_VOICE"]
+    if os.getenv("EDGE_TTS_RATE"):
+        base["rate"] = os.environ["EDGE_TTS_RATE"]
+    if os.getenv("EDGE_TTS_PITCH"):
+        base["pitch"] = os.environ["EDGE_TTS_PITCH"]
+    if os.getenv("OPENAI_TTS_VOICE"):
+        base["openai_voice"] = os.environ["OPENAI_TTS_VOICE"]
+
+    base["style"] = style_name
+    return base
 
 
 def _probe_audio_duration(path: Path) -> float:
@@ -126,28 +209,26 @@ def generate_via_elevenlabs(text: str, out_raw: Path) -> None:
     out_raw.write_bytes(resp.content)
 
 
-def generate_via_openai(text: str, out_raw: Path) -> None:
+def generate_via_openai(text: str, out_raw: Path, profile: dict[str, str]) -> None:
     from openai import OpenAI
 
     client = OpenAI()
     with client.audio.speech.with_streaming_response.create(
         model="tts-1-hd",
-        voice=os.getenv("OPENAI_TTS_VOICE", "onyx"),
+        voice=profile["openai_voice"],
         input=text,
         speed=0.95,
     ) as response:
         response.stream_to_file(str(out_raw))
 
 
-def generate_via_edge(text: str, out_raw: Path) -> None:
+def generate_via_edge(text: str, out_raw: Path, profile: dict[str, str]) -> None:
     import edge_tts
 
-    voice = os.getenv("EDGE_TTS_VOICE", DEFAULT_NARRATOR_VOICE)
-    rate = os.getenv("EDGE_TTS_RATE", DEFAULT_NARRATOR_RATE)
-    pitch = os.getenv("EDGE_TTS_PITCH", DEFAULT_NARRATOR_PITCH)
-
     async def _save() -> None:
-        await edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch).save(str(out_raw))
+        await edge_tts.Communicate(
+            text, voice=profile["edge_voice"], rate=profile["rate"], pitch=profile["pitch"]
+        ).save(str(out_raw))
 
     asyncio.run(_save())
 
@@ -212,17 +293,27 @@ def run(
 
     check_credentials(["ELEVENLABS_API_KEY", "OPENAI_API_KEY"], logger)
     chosen = select_backend(backend or os.getenv("VOICE_BACKEND", "auto"), logger)
-    active_voice = os.getenv("EDGE_TTS_VOICE", DEFAULT_NARRATOR_VOICE) if chosen == "edge" else chosen
-    logger.info("Global voice backend: %s (narrator=%s)", chosen, active_voice)
+    proj_profile = resolve_voice_profile(config)
+    logger.info(
+        "Voice backend: %s (style=%s, voice=%s, rate=%s, pitch=%s)",
+        chosen,
+        proj_profile["style"],
+        proj_profile["edge_voice"] if chosen == "edge" else proj_profile["openai_voice"],
+        proj_profile["rate"],
+        proj_profile["pitch"],
+    )
 
     manifest = load_cache_manifest(paths)
     voice_cache = manifest.setdefault("voice", {})
 
-    def _process_scene(scene: dict) -> tuple[str, Path, dict | None]:
+    def _process_scene(scene: dict[str, Any]) -> tuple[str, Path, dict[str, Any] | None]:
         scene_id = scene["id"]
         text = scene["narration"].strip()
+        profile = resolve_voice_profile(config, scene)
         out_wav = paths.audio_dir / f"narration_{scene_id}.wav"
-        p_hash = prompt_hash(f"{text}|{chosen}|{active_voice}|{DEFAULT_NARRATOR_RATE}|{DEFAULT_NARRATOR_PITCH}")
+        p_hash = prompt_hash(
+            f"{text}|{chosen}|{profile['edge_voice']}|{profile['rate']}|{profile['pitch']}|{profile['openai_voice']}"
+        )
 
         cached = voice_cache.get(scene_id, {})
         dur = validate_audio_file(out_wav)
@@ -230,16 +321,16 @@ def run(
             logger.info("[CACHE HIT] %s (%.2fs)", out_wav.name, dur)
             return scene_id, out_wav, None
 
-        logger.info("Generating narration for %s via %s...", scene_id, chosen)
+        logger.info("Generating narration for %s (%s / %s)...", scene_id, chosen, profile["edge_voice"])
         raw_path = out_wav.with_suffix(".raw.wav" if chosen == "local_sapi" else ".raw.mp3")
 
         def _invoke() -> None:
             if chosen == "elevenlabs":
                 generate_via_elevenlabs(text, raw_path)
             elif chosen == "openai":
-                generate_via_openai(text, raw_path)
+                generate_via_openai(text, raw_path, profile)
             elif chosen == "edge":
-                generate_via_edge(text, raw_path)
+                generate_via_edge(text, raw_path, profile)
             elif chosen == "local_sapi":
                 generate_via_local_sapi(text, raw_path)
             else:
@@ -257,7 +348,13 @@ def run(
             raise RuntimeError(f"Narration failed validation: {out_wav}")
 
         logger.info("Saved & mastered %s (%.2fs)", out_wav.name, dur)
-        return scene_id, out_wav, {"prompt_hash": p_hash, "backend": chosen, "duration_sec": round(dur, 3)}
+        return scene_id, out_wav, {
+            "prompt_hash": p_hash,
+            "backend": chosen,
+            "style": profile["style"],
+            "voice": profile["edge_voice"] if chosen == "edge" else profile["openai_voice"],
+            "duration_sec": round(dur, 3),
+        }
 
     workers = 1 if chosen == "local_sapi" else min(4, max(1, len(scenes)))
     outputs: list[Path] = []

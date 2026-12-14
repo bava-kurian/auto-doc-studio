@@ -4,6 +4,13 @@
     "subtitle": "VASILY ARKHIPOV • OCTOBER 1962",
     "topic": "Vasily Arkhipov and the Cuban Missile Crisis",
     "mood": "dramatic",
+    "voice": {
+      "style": "dramatic_suspense",
+      "edge_voice": "en-US-ChristopherNeural",
+      "rate": "-2%",
+      "pitch": "-6Hz",
+      "openai_voice": "onyx"
+    },
     "width": 1080,
     "height": 1920,
     "fps": 30,

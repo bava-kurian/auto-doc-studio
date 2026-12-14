@@ -25,6 +25,7 @@ subtitled MP4 and YouTube upload kit from a single user prompt.
 
 2. **Initialize Project & Write Custom Storyboard**
    - Create `d:\AI videos\video_factory\projects\<slug>\config\scenes.json` directly with rich, factually accurate documentary storytelling:
+     - `project.voice`: match the narrator voice style to the content (`warm_storyteller` for heartfelt/human-interest stories, `dramatic_suspense` for Cold War/crisis thrillers, `british_documentary` for solemn classic history, `inspiring_epic` for exploration/science, `mystery_investigative` for enigmas, `calm_female` or `british_female` when a female narrator fits best), or specify explicit `edge_voice`, `rate`, `pitch`.
      - `consistency`: detailed `subject_anchor`, `environment_anchor`, `style_anchor`, and `negative_prompt` (no cartoons, no embedded text/watermarks, no extra limbs).
      - `youtube`: `hook_summary`, `hashtags`, `tags`, `pinned_comment`.
      - `scenes` (7 scenes):

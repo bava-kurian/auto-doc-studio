@@ -8,7 +8,7 @@ A fast, GPU-accelerated, topic-agnostic Python pipeline for producing **cinemati
 
 - **Generic Multi-Project Architecture**: Every topic lives cleanly under `video_factory/projects/<slug>/` with isolated `config/`, `assets/`, and `output/`.
 - **Single-Prompt Antigravity Skill**: [`.agents/skills/create-documentary-video/SKILL.md`](.agents/skills/create-documentary-video/SKILL.md) lets you create an entire documentary with a single prompt (e.g., *"Create a 9:16 documentary about Vasily Arkhipov"*).
-- **Consistent Global Narrator Voice**: Standardized deep, calm documentary voice across every generated video (`en-US-AndrewMultilingualNeural`, `rate=+0%`, `pitch=-5Hz`) with FFmpeg broadcast EQ, compression, `-16 LUFS` vocal mastering, and automatic scene-window tempo fitting.
+- **Content-Adaptive Narrator Voices**: Automatically selects the narrator voice, pacing, and tone based on the story's `mood` or explicit `project.voice` / per-scene `voice` settings (`warm_storyteller`, `dramatic_suspense`, `british_documentary`, `inspiring_epic`, `mystery_investigative`, `calm_female`, `british_female`), mastered through FFmpeg broadcast EQ, compression, and `-16 LUFS` loudness normalization.
 - **GPU-Accelerated Rendering (`ModernGL` + `NVENC`)**:
   - Single-pass OpenGL fragment shader (`video_factory/engine/gpu_accel.py`) for 2.5D depth parallax, atmospheric smoke/haze, film grain, procedural particles (`dust`, `smoke`, `embers`, `snow`, `underwater`), and sweeping `radar` / sonar overlays.
   - Hardware `h264_nvenc` video encoding with automatic `libx264` CPU fallback on non-NVIDIA hosts.
@@ -113,12 +113,21 @@ python video_factory/create_video.py --project vasily_arkhipov_nuclear_war --sce
 
 ---
 
-## Global Narration & Audio Mixing
+## Content-Adaptive Narration & Audio Mixing
 
-All generated videos use a **unified global narrator configuration** defined in [`video_factory/engine/generate_voice.py`](video_factory/engine/generate_voice.py):
+Narrator selection in [`video_factory/engine/generate_voice.py`](video_factory/engine/generate_voice.py) adapts dynamically to each video's topic, mood, or optional per-scene `voice` overrides in `scenes.json`:
 
-- **Default Global Voice**: Microsoft Edge Neural TTS `en-US-AndrewMultilingualNeural` (`rate=+0%`, `pitch=-5Hz`)
-- **Vocal Mastering Chain**: Silence trimming → `75 Hz` high-pass → warmth (`155 Hz +3.5 dB`) & clarity (`3.2 kHz +1.8 dB`) EQ → `3:1` compression → `-16 LUFS` loudness normalization → automatic tempo fit inside scene windows
+| `voice.style` / `mood` | Edge Neural Voice | Pacing & Pitch | Best For |
+| :--- | :--- | :--- | :--- |
+| `warm_storyteller` (`emotional_orchestral`) | `en-US-AndrewMultilingualNeural` | `rate=+0%`, `pitch=-4Hz` | Heartfelt human/animal stories |
+| `dramatic_suspense` (`dramatic`) | `en-US-ChristopherNeural` | `rate=-2%`, `pitch=-6Hz` | Crises, war history, tension |
+| `british_documentary` (`somber`) | `en-GB-RyanNeural` | `rate=-2%`, `pitch=-4Hz` | Classic solemn historical pieces |
+| `inspiring_epic` (`inspiring`) | `en-US-GuyNeural` | `rate=+2%`, `pitch=-2Hz` | Science, exploration, triumphs |
+| `mystery_investigative` (`mystery`) | `en-US-SteffanNeural` | `rate=-2%`, `pitch=-5Hz` | Unsolved mysteries, investigations |
+| `calm_female` | `en-US-AvaMultilingualNeural` | `rate=+0%`, `pitch=-2Hz` | Empathetic biographical stories |
+| `british_female` | `en-GB-SoniaNeural` | `rate=+0%`, `pitch=-2Hz` | Refined cultural/art documentaries |
+
+- **Vocal Mastering Chain**: Silence trimming → `75 Hz` high-pass → warmth (`155 Hz +3.5 dB`) & clarity (`3.2 kHz +1.8 dB`) EQ → `3:1` compression → `-16 LUFS` loudness normalization → automatic tempo fit inside scene windows.
 - **Master Audio Mix**: Orchestral score ducked under narration via FFmpeg `sidechaincompress`, layered with scene-matched Foley ambience (`submarine_sonar`, `naval_command`, `battlefield_distant`, `ocean_waves`, `desert_wind`, `city_rain`, etc.) and transition impacts, mastered to `-14 LUFS`.
 
 ---

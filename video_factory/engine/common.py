@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Callable, TypeVar
 
 import cv2
+from dotenv import load_dotenv
 from PIL import Image
 
 T = TypeVar("T")
@@ -82,8 +83,14 @@ def slugify(text: str) -> str:
 
 
 def load_environment(project_dir: Path | None = None) -> None:
-    """Environment variables are read directly from the OS environment (no .env files required)."""
-    _ = project_dir
+    """Load factory .env and optional project-level .env."""
+    factory_env = FACTORY_ROOT / ".env"
+    if factory_env.exists():
+        load_dotenv(dotenv_path=factory_env, override=False)
+    if project_dir:
+        proj_env = project_dir / ".env"
+        if proj_env.exists():
+            load_dotenv(dotenv_path=proj_env, override=True)
 
 
 def setup_logging(name: str, paths: ProjectPaths | None = None) -> logging.Logger:

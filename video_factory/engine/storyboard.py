@@ -25,6 +25,9 @@ Return ONLY valid JSON matching this schema:
     "subtitle": "Optional subtitle or dates",
     "topic": "Short topic summary",
     "mood": "emotional_orchestral | inspiring | dramatic | somber | mystery",
+    "voice": {
+      "style": "warm_storyteller | dramatic_suspense | british_documentary | inspiring_epic | mystery_investigative | calm_female | british_female"
+    },
     "width": 1080,
     "height": 1920,
     "fps": 30,
@@ -191,6 +194,15 @@ def _build_offline_template(
             "subtitle": "",
             "topic": topic,
             "mood": mood,
+            "voice": {
+                "style": {
+                    "emotional_orchestral": "warm_storyteller",
+                    "dramatic": "dramatic_suspense",
+                    "somber": "british_documentary",
+                    "inspiring": "inspiring_epic",
+                    "mystery": "mystery_investigative",
+                }.get(mood, "warm_storyteller")
+            },
             "width": width,
             "height": height,
             "fps": 30,
