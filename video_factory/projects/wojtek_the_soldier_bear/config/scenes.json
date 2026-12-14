@@ -1,0 +1,276 @@
+{
+  "project": {
+    "title": "WOJTEK – THE SOLDIER BEAR",
+    "subtitle": "1942–1963",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16",
+    "target_min_duration": 60,
+    "target_max_duration": 90,
+    "transition_duration": 0.6
+  },
+  "consistency": {
+    "character_cub": "a small orphaned Syrian brown bear cub with thick warm cinnamon-brown fur, natural rounded ears, realistic wild bear muzzle and dark eyes, lean cub proportions, photorealistic wildlife anatomy",
+    "character_juvenile": "a growing juvenile Syrian brown bear with thick shaggy light-brown fur, natural bear facial structure, sturdy realistic paws and posture, photorealistic wildlife anatomy",
+    "character_adult": "a large adult Syrian brown bear with thick golden-brown to cinnamon fur, broad realistic bear shoulders, natural snout and dark eyes, anatomically accurate muscular wildlife proportions",
+    "soldiers": "Polish II Corps soldiers in historically accurate early-1940s British-issued khaki battledress uniforms, cloth peaked field caps (rogatywka) or Brodie helmets, leather belts, boots, weathered faces",
+    "style_anchor": "35mm historical documentary film still, Kodak Portra / archival cinema color palette, natural dramatic lighting, shallow depth of field, photorealistic, vertical 9:16 framing",
+    "negative_prompt": "cartoon, teddy bear, plush toy, human in bear suit, anthropomorphic face, extra limbs, distorted paws, six legs, modern tactical gear, modern rifles, modern vehicles, watermark, embedded text, logos, CGI plastic skin"
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "scene_number": 1,
+      "title": "THE OPENING HOOK",
+      "start_sec": 0.0,
+      "end_sec": 7.0,
+      "duration_sec": 7.0,
+      "narration": "Imagine a bear who became a soldier in World War II.",
+      "on_screen_text": {
+        "primary": "THE TRUE STORY OF WOJTEK",
+        "secondary": "",
+        "is_title_card": true,
+        "start_offset": 0.8,
+        "end_offset": 6.2
+      },
+      "image_prompt": "A dramatic atmospheric 1942 Middle Eastern mountain pass in Persia during World War II. A small orphaned Syrian brown bear cub stands alone on dry rocky ground as fine dust drifts across the sunlit valley. Shallow depth of field, golden dust haze, moody cinematic chiaroscuro lighting.",
+      "video_prompt": "Slow cinematic dolly-in toward the small Syrian brown bear cub standing alone on rugged dusty terrain. Subtle wind blows dust particles across the ground, cub turns its head slightly and breathes naturally. Realistic film grain, 35mm documentary.",
+      "camera_motion": "dolly_in",
+      "slow_motion_factor": 1.0,
+      "ambience": "desert_wind",
+      "transition_in": "fade_from_black",
+      "transition_out": "crossfade",
+      "video_segments": [
+        {
+          "segment_id": "scene_01_seg_01",
+          "duration_sec": 7.0,
+          "camera_motion": "dolly_in",
+          "motion_prompt": "Slow cinematic dolly-in on lonely Syrian brown bear cub in dusty 1942 Persian mountain pass, drifting sand dust, natural breathing and subtle ear twitch"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "scene_number": 2,
+      "title": "AN UNEXPECTED FRIENDSHIP",
+      "start_sec": 7.0,
+      "end_sec": 17.0,
+      "duration_sec": 10.0,
+      "narration": "In 1942, Polish soldiers found an orphaned Syrian brown bear cub. They named him Wojtek, and he soon became part of their family.",
+      "on_screen_text": {
+        "primary": "1942",
+        "secondary": "A bear finds a family",
+        "is_title_card": false,
+        "start_offset": 0.6,
+        "end_offset": 5.2
+      },
+      "image_prompt": "1942 Persian roadside camp. Two Polish soldiers in worn early-1940s khaki battledress uniforms kneel gently on the dusty earth offering food and a glass bottle of condensed milk to a small orphaned Syrian brown bear cub. Warm empathetic expressions, golden afternoon sun, authentic World War II period detail.",
+      "video_prompt": "Wide establishing documentary shot smoothly pushing into an emotional medium close-up as the kneeling Polish soldier gently extends a hand with food and the small bear cub cautiously steps forward to sniff and eat. Natural subtle movement, warm 35mm film aesthetic.",
+      "camera_motion": "establishing_to_closeup",
+      "slow_motion_factor": 1.0,
+      "ambience": "gentle_camp",
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "video_segments": [
+        {
+          "segment_id": "scene_02_seg_01",
+          "duration_sec": 5.0,
+          "camera_motion": "pan_right_push",
+          "motion_prompt": "Wide establishing shot of 1942 Polish soldiers kneeling beside dusty road approaching small bear cub, warm sunlight and gentle dust"
+        },
+        {
+          "segment_id": "scene_02_seg_02",
+          "duration_sec": 5.0,
+          "camera_motion": "dolly_in_closeup",
+          "motion_prompt": "Emotional close-up of the Syrian brown bear cub gently eating from a soldier's weathered hand, natural head motion and blinking"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "scene_number": 3,
+      "title": "MORE THAN A MASCOT",
+      "start_sec": 17.0,
+      "end_sec": 27.0,
+      "duration_sec": 10.0,
+      "narration": "But Wojtek was no ordinary mascot. He grew alongside the soldiers, sharing their journey through war.",
+      "on_screen_text": {
+        "primary": "",
+        "secondary": "",
+        "is_title_card": false,
+        "start_offset": 0.0,
+        "end_offset": 0.0
+      },
+      "image_prompt": "A growing juvenile Syrian brown bear walking through a dusty 1943 World War II Polish military tent camp in the Middle East beside smiling Polish soldiers in khaki uniforms. Canvas tents, vintage 1940s supply trucks in soft background blur, natural candid documentary photography.",
+      "video_prompt": "Natural handheld documentary tracking shot walking alongside the juvenile Syrian brown bear as it trots calmly past canvas tents and soldiers who laugh and walk beside him. Subtle handheld camera weave, authentic 1940s wartime atmosphere.",
+      "camera_motion": "handheld_track",
+      "slow_motion_factor": 1.0,
+      "ambience": "camp_activity",
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "video_segments": [
+        {
+          "segment_id": "scene_03_seg_01",
+          "duration_sec": 5.0,
+          "camera_motion": "handheld_track",
+          "motion_prompt": "Natural handheld documentary tracking shot of juvenile Syrian brown bear walking past canvas tents alongside Polish soldiers"
+        },
+        {
+          "segment_id": "scene_03_seg_02",
+          "duration_sec": 5.0,
+          "camera_motion": "handheld_closeup",
+          "motion_prompt": "Candid documentary close-up of juvenile bear playfully nudging a soldier's boots and mimicking their stance in camp"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "scene_number": 4,
+      "title": "AN OFFICIAL SOLDIER",
+      "start_sec": 27.0,
+      "end_sec": 37.0,
+      "duration_sec": 10.0,
+      "narration": "Eventually, Wojtek was officially enlisted into the Polish Army. He had become one of their own.",
+      "on_screen_text": {
+        "primary": "PRIVATE WOJTEK",
+        "secondary": "22nd Artillery Supply Company",
+        "is_title_card": false,
+        "start_offset": 1.2,
+        "end_offset": 6.5
+      },
+      "image_prompt": "1944 Polish II Corps military staging camp. Polish soldiers in crisp early-1940s khaki uniforms stand in formation as a large adult Syrian brown bear sits upright beside an officer holding an aged paper military paybook and enlistment ledger. Dignified historical documentary composition, overcast soft daylight.",
+      "video_prompt": "Slow cinematic pan across the row of proud Polish soldiers holding a vintage military enlistment document, finishing smoothly on the large Syrian brown bear as a soldier affectionately rests a hand on its fur. Subtle wind in uniforms, realistic bear blinking.",
+      "camera_motion": "slow_pan",
+      "slow_motion_factor": 1.0,
+      "ambience": "military_parade",
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "video_segments": [
+        {
+          "segment_id": "scene_04_seg_01",
+          "duration_sec": 5.0,
+          "camera_motion": "slow_pan_left_to_right",
+          "motion_prompt": "Slow cinematic pan across Polish soldiers standing in formation with an aged military ledger document"
+        },
+        {
+          "segment_id": "scene_04_seg_02",
+          "duration_sec": 5.0,
+          "camera_motion": "settle_on_subject",
+          "motion_prompt": "Camera settles on adult Syrian brown bear sitting beside Polish soldier who gently pats his shoulder, proud calm expression"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "scene_number": 5,
+      "title": "THE BATTLE OF MONTE CASSINO",
+      "start_sec": 37.0,
+      "end_sec": 55.0,
+      "duration_sec": 18.0,
+      "narration": "During the Battle of Monte Cassino in 1944, Wojtek helped carry heavy crates of artillery shells, supporting the Polish troops.",
+      "on_screen_text": {
+        "primary": "1944",
+        "secondary": "The Battle of Monte Cassino",
+        "is_title_card": false,
+        "start_offset": 0.8,
+        "end_offset": 7.0
+      },
+      "image_prompt": "May 1944, rocky Italian mountain slope near Monte Cassino. A large adult Syrian brown bear walks upright on hind legs gripping a heavy weathered olive-drab wooden artillery ammunition crate in its massive front paws, moving along a stony trail alongside Polish soldiers in Brodie helmets carrying supply boxes. Distant smoke plumes and dust over ruined monastery hills in background, no graphic violence, epic historical realism.",
+      "video_prompt": "Low-angle tracking shot moving beside the large adult Syrian brown bear carrying the heavy wooden ammunition crate up the rocky Italian hillside alongside Polish soldiers. Drifting smoke and dust in the background, heavy deliberate footsteps, dramatic wartime atmosphere.",
+      "camera_motion": "low_angle_track",
+      "slow_motion_factor": 0.9,
+      "ambience": "battlefield_distant",
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "video_segments": [
+        {
+          "segment_id": "scene_05_seg_01",
+          "duration_sec": 9.0,
+          "camera_motion": "low_angle_track",
+          "motion_prompt": "Low-angle cinematic tracking shot of adult Syrian brown bear carrying a heavy wooden artillery crate up rocky 1944 Monte Cassino trail with Polish soldiers, drifting battlefield smoke and dust"
+        },
+        {
+          "segment_id": "scene_05_seg_02",
+          "duration_sec": 9.0,
+          "camera_motion": "slow_push_detail",
+          "motion_prompt": "Detailed cinematic shot of Wojtek's thick fur and powerful paws gripping the wooden ammunition crate steady as dust swirls around soldiers hauling supplies behind him"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "scene_number": 6,
+      "title": "THE LEGEND",
+      "start_sec": 55.0,
+      "end_sec": 70.0,
+      "duration_sec": 15.0,
+      "narration": "He was more than a bear. He was a companion, a comrade, and a symbol of courage and friendship.",
+      "on_screen_text": {
+        "primary": "",
+        "secondary": "",
+        "is_title_card": false,
+        "start_offset": 0.0,
+        "end_offset": 0.0
+      },
+      "image_prompt": "Warm golden hour after the battle in an Italian hillside bivouac. Dust-covered Polish soldiers in 1944 khaki uniforms gather closely around the adult Syrian brown bear, one soldier resting his forehead affectionately against the bear's thick neck while others smile in quiet relief. Rich warm amber sunlight breaking through clouds, deeply emotional documentary portraiture.",
+      "video_prompt": "Slow-motion cinematic shot bathed in warm golden evening light as weary Polish soldiers embrace and gather around Wojtek, followed by a gradual camera pullback revealing Wojtek standing proudly among his comrades.",
+      "camera_motion": "slow_motion_pullback",
+      "slow_motion_factor": 0.8,
+      "ambience": "warm_evening",
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "video_segments": [
+        {
+          "segment_id": "scene_06_seg_01",
+          "duration_sec": 7.5,
+          "camera_motion": "slow_motion_orbit",
+          "motion_prompt": "Slow-motion warm golden-hour shot of exhausted Polish soldiers gently embracing Wojtek in quiet camaraderie, glowing dust motes in sunlight"
+        },
+        {
+          "segment_id": "scene_06_seg_02",
+          "duration_sec": 7.5,
+          "camera_motion": "gradual_pullback",
+          "motion_prompt": "Gradual slow-motion camera pullback revealing the proud Syrian brown bear standing tall beside the Polish soldiers against golden Italian hills"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "scene_number": 7,
+      "title": "THE ENDING",
+      "start_sec": 70.0,
+      "end_sec": 85.0,
+      "duration_sec": 15.0,
+      "narration": "An extraordinary bear. An unforgettable story. Wojtek, the soldier bear.",
+      "on_screen_text": {
+        "primary": "WOJTEK\nTHE SOLDIER BEAR",
+        "secondary": "1942–1963",
+        "is_title_card": true,
+        "start_offset": 4.0,
+        "end_offset": 14.0
+      },
+      "image_prompt": "A dramatic silhouette of a massive adult Syrian brown bear standing atop a gentle ridge against a glowing amber and deep crimson sunset sky, fading into the timeless aesthetic of a 1940s silver-gelatin historical photograph of Wojtek alongside Polish soldiers. Reverent memorial atmosphere.",
+      "video_prompt": "Poetic slow pullback on the dramatic silhouette of Wojtek against the glowing sunset sky as wind moves gently through dry grass, dissolving into a softly breathing archival sepia tribute frame before fading gently to black.",
+      "camera_motion": "silhouette_to_archival",
+      "slow_motion_factor": 0.85,
+      "ambience": "sunset_finale",
+      "transition_in": "crossfade",
+      "transition_out": "fade_to_black",
+      "video_segments": [
+        {
+          "segment_id": "scene_07_seg_01",
+          "duration_sec": 7.5,
+          "camera_motion": "slow_pullback_sunset",
+          "motion_prompt": "Dramatic silhouette of Wojtek standing proudly against glowing amber sunset sky, gentle wind in grass, drifting dusk particles"
+        },
+        {
+          "segment_id": "scene_07_seg_02",
+          "duration_sec": 7.5,
+          "camera_motion": "archival_hold_fade",
+          "motion_prompt": "Subtle breathing vintage archival-toned composition of Wojtek and Polish soldiers, gentle vignette and gradual fade to black"
+        }
+      ]
+    }
+  ]
+}

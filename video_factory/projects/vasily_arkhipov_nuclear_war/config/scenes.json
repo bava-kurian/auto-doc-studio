@@ -1,0 +1,277 @@
+{
+  "project": {
+    "title": "THE MAN WHO MAY HAVE PREVENTED NUCLEAR WAR",
+    "subtitle": "VASILY ARKHIPOV • OCTOBER 1962",
+    "topic": "Vasily Arkhipov and the Cuban Missile Crisis",
+    "mood": "dramatic",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16",
+    "transition_duration": 0.6,
+    "ending_archival_grade": true
+  },
+  "consistency": {
+    "subject_anchor": "Vasily Arkhipov, a composed 36-year-old Soviet naval officer in a dark 1962 Soviet Navy officer tunic with shoulder boards and peaked naval cap or sweat-dampened collar; Soviet Foxtrot-class diesel-electric submarine B-59 interior",
+    "environment_anchor": "1962 Cold War Soviet submarine control room with riveted steel bulkheads, analog brass pressure gauges, red and amber emergency battle lanterns, dark Atlantic abyssal waters, 1960s naval tactical charts",
+    "style_anchor": "Restrained Cold War historical documentary cinema, moody chiaroscuro lighting, deep ocean teal and amber tungsten contrast, 35mm film grain, photorealistic, vertical 9:16 framing",
+    "negative_prompt": "cartoon, sci-fi futuristic screens, modern digital monitors, exaggerated Hollywood explosions, modern tactical gear, extra limbs, distorted faces, embedded text, watermarks"
+  },
+  "youtube": {
+    "hook_summary": "On October 27, 1962—at the height of the Cuban Missile Crisis—Soviet submarine B-59 was trapped beneath U.S. Navy warships. Cut off from Moscow and pushed to the brink, one officer's refusal to authorize a nuclear torpedo may have prevented catastrophic escalation.",
+    "hashtags": [
+      "#VasilyArkhipov",
+      "#CubanMissileCrisis",
+      "#ColdWar",
+      "#History",
+      "#Documentary",
+      "#1962",
+      "#Shorts"
+    ],
+    "tags": [
+      "Vasily Arkhipov",
+      "Cuban Missile Crisis",
+      "October 1962",
+      "Soviet submarine B-59",
+      "Cold War documentary",
+      "nuclear war prevented",
+      "Black Saturday 1962",
+      "history shorts"
+    ],
+    "pinned_comment": "Do you think one person's calm judgment under extreme pressure can change the course of history? Share your thoughts below."
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "scene_number": 1,
+      "title": "THE BRINK OF NUCLEAR WAR",
+      "duration_sec": 8.0,
+      "narration": "In October 1962, the Cold War stood on the razor's edge of nuclear catastrophe.",
+      "on_screen_text": {
+        "primary": "OCTOBER 1962",
+        "secondary": "The Brink of Nuclear War",
+        "is_title_card": true,
+        "start_offset": 0.8,
+        "end_offset": 6.8
+      },
+      "image_prompt": "Dark atmospheric underwater view of a sleek 1962 Soviet Foxtrot-class diesel-electric submarine gliding silently through deep abyssal blue-black Atlantic ocean depths. Faint shafts of distant surface moonlight pierce the dark water, tiny suspended underwater particles drifting, tense Cold War documentary mood.",
+      "video_prompt": "Slow ominous dolly-in toward the submerged Soviet submarine silhouette in dark ocean depths, drifting underwater particles, restrained cinematic atmosphere.",
+      "camera_motion": "dolly_in",
+      "slow_motion_factor": 1.0,
+      "ambience": "submarine_sonar",
+      "particles": "underwater",
+      "video_segments": [
+        {
+          "segment_id": "scene_01_seg_01",
+          "duration_sec": 8.0,
+          "camera_motion": "dolly_in",
+          "motion_prompt": "Slow ominous dolly-in on submerged 1962 Soviet submarine in dark abyssal Atlantic depths with drifting marine particles"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "scene_number": 2,
+      "title": "TRAPPED BENEATH THE SEA",
+      "duration_sec": 11.0,
+      "narration": "Deep beneath the Atlantic, Soviet submarine B-59 sailed cut off from Moscow—trapped in blistering heat and failing air.",
+      "on_screen_text": {
+        "primary": "SOVIET SUBMARINE B-59",
+        "secondary": "No contact with Moscow",
+        "is_title_card": false,
+        "start_offset": 0.9,
+        "end_offset": 6.0
+      },
+      "image_prompt": "Inside the cramped, dimly lit 1962 Soviet Foxtrot submarine control room. Exhausted Soviet sailors in sweat-stained dark navy work uniforms and unbuttoned collars wipe their brows beneath dim amber and red emergency bulbs, analog brass gauges and valves lining riveted steel bulkheads.",
+      "video_prompt": "Slow handheld documentary push into the sweltering, claustrophobic submarine control room with tense amber lighting and subtle mechanical vibration.",
+      "camera_motion": "handheld_track",
+      "slow_motion_factor": 1.0,
+      "ambience": "submarine_sonar",
+      "particles": "dust",
+      "video_segments": [
+        {
+          "segment_id": "scene_02_seg_01",
+          "duration_sec": 5.5,
+          "camera_motion": "handheld_track",
+          "motion_prompt": "Claustrophobic handheld documentary tracking shot inside dimly lit 1962 Soviet submarine control room"
+        },
+        {
+          "segment_id": "scene_02_seg_02",
+          "duration_sec": 5.5,
+          "camera_motion": "dolly_in_closeup",
+          "motion_prompt": "Tense close-up of exhausted Soviet submariners watching analog depth gauges under dim amber battle lamps"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "scene_number": 3,
+      "title": "THE CARIBBEAN CONFRONTATION",
+      "duration_sec": 12.0,
+      "narration": "During the Cuban Missile Crisis, American warships closed in overhead, dropping signaling depth charges to force the submarine to surface.",
+      "on_screen_text": {
+        "primary": "OCTOBER 27, 1962",
+        "secondary": "Cuban Missile Crisis Quarantine",
+        "is_title_card": false,
+        "start_offset": 0.8,
+        "end_offset": 6.5
+      },
+      "image_prompt": "1962 Cold War naval tactical chart and glowing green CRT sonar radar screen on a dark mahogany naval command table, showing a detailed vintage map of Cuba, the Caribbean Sea, and the Sargasso Sea naval quarantine perimeter with brass dividers and glowing radar rings. Moody low-key lighting, no readable text.",
+      "video_prompt": "Slow cinematic push over the Cold War Caribbean tactical map and glowing green 1960s naval radar sweep as sonar rings pulse outward.",
+      "camera_motion": "pan_right_push",
+      "slow_motion_factor": 1.0,
+      "ambience": "naval_command",
+      "particles": "radar",
+      "video_segments": [
+        {
+          "segment_id": "scene_03_seg_01",
+          "duration_sec": 6.0,
+          "camera_motion": "pan_right_push",
+          "motion_prompt": "Slow pan across vintage 1962 Caribbean tactical map and glowing green CRT naval radar console"
+        },
+        {
+          "segment_id": "scene_03_seg_02",
+          "duration_sec": 6.0,
+          "camera_motion": "dolly_in_closeup",
+          "motion_prompt": "Close push toward glowing green Cold War sonar screen tracking submerged contact near Cuba"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "scene_number": 4,
+      "title": "THE NUCLEAR ORDER",
+      "duration_sec": 14.0,
+      "narration": "Inside the crowded control room, cut off from all radio contact, the captain feared war had already begun—and ordered a nuclear torpedo prepared.",
+      "on_screen_text": {
+        "primary": "",
+        "secondary": "",
+        "is_title_card": false,
+        "start_offset": 0.0,
+        "end_offset": 0.0
+      },
+      "image_prompt": "Dramatic Cold War documentary scene inside the red-lit Soviet submarine B-59 torpedo and command compartment. A tense senior Soviet submarine captain stands near the periscope column gripping a steel handrail as crewmen brace beside heavy dark steel torpedo tube doors under deep crimson emergency lighting.",
+      "video_prompt": "Slow suspenseful pan across the crimson-lit submarine command room as officers brace against underwater shockwaves and prepare torpedo systems.",
+      "camera_motion": "slow_pan_left_to_right",
+      "slow_motion_factor": 0.95,
+      "ambience": "submarine_sonar",
+      "particles": "underwater",
+      "video_segments": [
+        {
+          "segment_id": "scene_04_seg_01",
+          "duration_sec": 7.0,
+          "camera_motion": "slow_pan_left_to_right",
+          "motion_prompt": "Suspenseful pan across crimson-lit 1962 Soviet submarine torpedo compartment and steel bulkheads"
+        },
+        {
+          "segment_id": "scene_04_seg_02",
+          "duration_sec": 7.0,
+          "camera_motion": "settle_on_subject",
+          "motion_prompt": "Camera settles on tense submarine commander near periscope under red battle lamps"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "scene_number": 5,
+      "title": "ARKHIPOV REFUSES",
+      "duration_sec": 15.0,
+      "narration": "Launching the weapon required unanimous consent from three officers. Brigade Chief of Staff Vasily Arkhipov refused to authorize the strike, calming the crew and urging them to surface.",
+      "on_screen_text": {
+        "primary": "VASILY ARKHIPOV",
+        "secondary": "Refused to authorize launch",
+        "is_title_card": false,
+        "start_offset": 1.0,
+        "end_offset": 7.5
+      },
+      "image_prompt": "Close dramatic portrait inside the dim 1962 Soviet submarine control room. A calm, resolute 36-year-old Soviet naval officer resembling Vasily Arkhipov in a dark navy officer tunic with shoulder boards stands steady beneath warm amber and cool steel-blue light, speaking firmly to two tense fellow officers beside the chart table.",
+      "video_prompt": "Slow intimate push toward Vasily Arkhipov standing resolute and calm amid tense debate inside the dim submarine command room.",
+      "camera_motion": "dolly_in",
+      "slow_motion_factor": 0.9,
+      "ambience": "naval_command",
+      "particles": "dust",
+      "video_segments": [
+        {
+          "segment_id": "scene_05_seg_01",
+          "duration_sec": 7.5,
+          "camera_motion": "dolly_in",
+          "motion_prompt": "Slow dramatic push-in on calm Soviet naval officer Vasily Arkhipov refusing launch order in dim control room"
+        },
+        {
+          "segment_id": "scene_05_seg_02",
+          "duration_sec": 7.5,
+          "camera_motion": "slow_push_detail",
+          "motion_prompt": "Restrained close-up of Vasily Arkhipov's steady expression as tension eases in amber submarine light"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "scene_number": 6,
+      "title": "THE WEIGHT OF ONE DECISION",
+      "duration_sec": 13.0,
+      "narration": "Historians note that firing a nuclear torpedo at U.S. forces might have triggered catastrophic escalation—though no one can know with certainty what would have followed.",
+      "on_screen_text": {
+        "primary": "",
+        "secondary": "",
+        "is_title_card": false,
+        "start_offset": 0.0,
+        "end_offset": 0.0
+      },
+      "image_prompt": "Moody wide oceanic dusk shot of the 1962 Soviet Foxtrot submarine breaking the dark Atlantic surface waves beneath stormy twilight clouds, a distant U.S. Navy destroyer silhouette illuminated on the horizon by a searchlight. Restrained, solemn historical realism, no explosions.",
+      "video_prompt": "Slow-motion gradual camera pullback from the surfaced Soviet submarine in dark Atlantic swells under twilight searchlight beams.",
+      "camera_motion": "gradual_pullback",
+      "slow_motion_factor": 0.85,
+      "ambience": "ocean_waves",
+      "particles": "dust",
+      "video_segments": [
+        {
+          "segment_id": "scene_06_seg_01",
+          "duration_sec": 6.5,
+          "camera_motion": "slow_motion_orbit",
+          "motion_prompt": "Slow-motion twilight shot of Soviet submarine B-59 surfacing in dark Atlantic swells with distant naval searchlight"
+        },
+        {
+          "segment_id": "scene_06_seg_02",
+          "duration_sec": 6.5,
+          "camera_motion": "gradual_pullback",
+          "motion_prompt": "Gradual camera pullback over dark ocean horizon showing tense Cold War standoff without combat"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "scene_number": 7,
+      "title": "HISTORY UNDER PRESSURE",
+      "duration_sec": 11.0,
+      "narration": "One steady voice in the dark. A single refusal under crushing pressure that may have changed the course of history.",
+      "on_screen_text": {
+        "primary": "VASILY ARKHIPOV",
+        "secondary": "1926–1998",
+        "is_title_card": true,
+        "start_offset": 2.8,
+        "end_offset": 10.0
+      },
+      "image_prompt": "Solemn silver-gelatin inspired historical portrait composition of a calm Soviet naval officer in 1962 uniform looking toward the quiet Atlantic horizon at dusk, subtle naval bridge railing in foreground, reverent documentary tribute lighting.",
+      "video_prompt": "Slow reflective pullback fading gently into timeless archival silver-gelatin tone before dissolving to black.",
+      "camera_motion": "slow_pullback_sunset",
+      "slow_motion_factor": 0.85,
+      "ambience": "sunset_finale",
+      "particles": "none",
+      "video_segments": [
+        {
+          "segment_id": "scene_07_seg_01",
+          "duration_sec": 5.5,
+          "camera_motion": "slow_pullback_sunset",
+          "motion_prompt": "Solemn slow pullback on Cold War naval officer overlooking quiet twilight sea"
+        },
+        {
+          "segment_id": "scene_07_seg_02",
+          "duration_sec": 5.5,
+          "camera_motion": "archival_hold_fade",
+          "motion_prompt": "Subtle archival hold fading gently into historical tribute"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Byte/Python & cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.cache/
+
+# Environment & credentials (never commit secrets)
+.env
+.env.*
+
+# Generated binary media assets & rendered outputs per project
+video_factory/projects/*/assets/
+video_factory/projects/*/output/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.srt
+*.ass
